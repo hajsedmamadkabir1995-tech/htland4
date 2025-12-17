@@ -1,0 +1,13 @@
+{
+    "defaultTitle": "healthy-taste | محصولات تازه و اصیل شمال ایران",
+    "defaultDescription": "خرید آنلاین ماهی تازه دریای خزر، خاویار اصل، برنج هاشمی گیلان و مرغ محلی ارگانیک",
+    "defaultKeywords": "ماهی شمال, خاویار, برنج گیلان, غذای سالم, محصولات ارگانیک",
+    "ogImage": "/assets/images/og-image.jpg",
+    "twitterHandle": "@healthytaste_ir",
+    "structuredData": {
+        "organizationName": "healthy-taste",
+        "organizationLogo": "/assets/images/logo.png",
+        "organizationPhone": "+98-912-345-6789",
+        "organizationAddress": "گیلان، رشت"
+    }
+}

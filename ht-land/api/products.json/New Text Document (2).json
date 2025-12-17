@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "name": "ماهی قزل‌آلای تازه دریای خزر",
+        "description": "صید تازه روز از آب‌های پاک دریای خزر",
+        "price": "۱۸۵,۰۰۰ تومان",
+        "image": "assets/images/products/fish-400.jpg",
+        "category": "fish",
+        "rating": 4.8,
+        "inStock": true
+    },
+    {
+        "id": 2,
+        "name": "خاویار طبیعی دریای خزر",
+        "description": "خاویار درجه یک از بهترین مزارع پرورش ماهی",
+        "price": "۴۵۰,۰۰۰ تومان",
+        "image": "assets/images/products/caviar-400.jpg",
+        "category": "caviar",
+        "rating": 4.9,
+        "inStock": true
+    },
+    {
+        "id": 3,
+        "name": "برنج هاشمی ممتاز گیلان",
+        "description": "برنج طارم هاشمی با عطر و طعم بی‌نظیر",
+        "price": "۲۸۰,۰۰۰ تومان",
+        "image": "assets/images/products/rice-400.jpg",
+        "category": "rice",
+        "rating": 4.7,
+        "inStock": true
+    },
+    {
+        "id": 4,
+        "name": "مرغ محلی ارگانیک شمال",
+        "description": "مرغ پرورش یافته در مزارع طبیعی گیلان",
+        "price": "۱۵۵,۰۰۰ تومان",
+        "image": "assets/images/products/chicken-400.jpg",
+        "category": "chicken",
+        "rating": 4.6,
+        "inStock": true
+    }
+]

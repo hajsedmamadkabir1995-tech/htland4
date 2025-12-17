@@ -1,0 +1,25 @@
+{
+    "categories": [
+        {
+            "id": "fish",
+            "name": "ماهی تازه",
+            "description": "ماهی‌های تازه دریای خزر",
+            "count": 8,
+            "image": "/assets/images/categories/fish.jpg"
+        },
+        {
+            "id": "caviar",
+            "name": "خاویار",
+            "description": "خاویار طبیعی دریای خزر",
+            "count": 3,
+            "image": "/assets/images/categories/caviar.jpg"
+        },
+        {
+            "id": "rice",
+            "name": "برنج شمال",
+            "description": "برنج هاشمی و طارم گیلان",
+            "count": 5,
+            "image": "/assets/images/categories/rice.jpg"
+        }
+    ]
+}

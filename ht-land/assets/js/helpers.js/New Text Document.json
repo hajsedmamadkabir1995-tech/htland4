@@ -1,0 +1,44 @@
+// assets/js/helpers.js
+export class ProductManager {
+    constructor() {
+        this.productsGrid = document.getElementById('productsGrid');
+        this.currentProducts = [];
+    }
+    
+    renderProducts(products) {
+        if (!this.productsGrid) return;
+        
+        this.currentProducts = products;
+        
+        // Clear grid with animation
+        this.productsGrid.style.opacity = '0.5';
+        
+        // Use requestAnimationFrame for smooth rendering
+        requestAnimationFrame(() => {
+            // Create document fragment for batch DOM updates
+            const fragment = document.createDocumentFragment();
+            
+            products.forEach(product => {
+                const productElement = this.createProductElement(product);
+                fragment.appendChild(productElement);
+            });
+            
+            // Clear and append
+            this.productsGrid.innerHTML = '';
+            this.productsGrid.appendChild(fragment);
+            
+            // Fade in
+            setTimeout(() => {
+                this.productsGrid.style.opacity = '1';
+            }, 50);
+        });
+    }
+    
+    createProductElement(product) {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        div.dataset.id = product.id;
+        div.dataset.category = product.category;
+        
+        div.innerHTML = `
+            <div class="product

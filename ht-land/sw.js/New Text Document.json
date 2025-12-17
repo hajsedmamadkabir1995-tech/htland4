@@ -1,0 +1,14 @@
+const CACHE = 'healthy-taste-v1';
+const ASSETS = [
+  '/', '/index.html', '/offline.html', '/manifest.json',
+  '/assets/css/style.css',
+  '/assets/js/helpers.js', '/assets/js/cart.js', '/assets/js/wishlist.js',
+  '/assets/images/logo.png', '/assets/images/og-image.jpg'
+];
+
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))));
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('/offline.html')))
+  );
+});

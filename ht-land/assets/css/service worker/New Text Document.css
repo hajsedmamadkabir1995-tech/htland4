@@ -1,0 +1,282 @@
+// sw.js - Advanced Service Worker
+const CACHE_VERSION = 'v3';
+const CACHE_NAME = `healthy-taste-${CACHE_VERSION}`;
+
+// Critical assets that should be cached immediately
+const CRITICAL_ASSETS = [
+    '/',
+    '/index.html',
+    '/offline.html',
+    '/manifest.json',
+    '/assets/css/style.css',
+    '/assets/js/app.js',
+    '/assets/images/logo.png',
+    '/assets/images/favicon.ico'
+];
+
+// API endpoints to cache
+const API_CACHE = [
+    '/api/products.json'
+];
+
+// Install event - cache critical assets
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => {
+                console.log('Caching critical assets...');
+                return cache.addAll(CRITICAL_ASSETS);
+            })
+            .then(() => {
+                console.log('Service Worker installed successfully');
+                return self.skipWaiting();
+            })
+    );
+});
+
+// Activate event - clean up old caches
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys().then(cacheNames => {
+            return Promise.all(
+                cacheNames.map(cacheName => {
+                    if (cacheName !== CACHE_NAME) {
+                        console.log('Deleting old cache:', cacheName);
+                        return caches.delete(cacheName);
+                    }
+                })
+            );
+        }).then(() => {
+            console.log('Service Worker activated');
+            return self.clients.claim();
+        })
+    );
+});
+
+// Fetch event - Cache with Network First strategy for HTML, Cache First for assets
+self.addEventListener('fetch', event => {
+    const { request } = event;
+    const url = new URL(request.url);
+    
+    // Skip non-GET requests
+    if (request.method !== 'GET') return;
+    
+    // Handle API requests
+    if (url.pathname.startsWith('/api/')) {
+        event.respondWith(handleApiRequest(request));
+        return;
+    }
+    
+    // Handle image requests
+    if (request.destination === 'image') {
+        event.respondWith(handleImageRequest(request));
+        return;
+    }
+    
+    // Handle document requests (HTML pages)
+    if (request.destination === 'document') {
+        event.respondWith(handleDocumentRequest(request));
+        return;
+    }
+    
+    // Default: Network First with Cache Fallback
+    event.respondWith(handleDefaultRequest(request));
+});
+
+// Strategy: Network First for documents
+async function handleDocumentRequest(request) {
+    try {
+        // Try network first
+        const networkResponse = await fetch(request);
+        
+        // Cache the successful response
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, networkResponse.clone());
+        
+        return networkResponse;
+    } catch (error) {
+        // Network failed, try cache
+        const cachedResponse = await caches.match(request);
+        
+        if (cachedResponse) {
+            return cachedResponse;
+        }
+        
+        // If both fail, return offline page
+        return caches.match('/offline.html');
+    }
+}
+
+// Strategy: Cache First for images
+async function handleImageRequest(request) {
+    const cache = await caches.open(CACHE_NAME);
+    const cachedResponse = await cache.match(request);
+    
+    if (cachedResponse) {
+        // Return cached response and update cache in background
+        event.waitUntil(updateCache(request, cache));
+        return cachedResponse;
+    }
+    
+    // Not in cache, fetch from network
+    try {
+        const networkResponse = await fetch(request);
+        
+        // Cache the response for future use
+        await cache.put(request, networkResponse.clone());
+        
+        return networkResponse;
+    } catch (error) {
+        // Network failed, return placeholder image
+        return caches.match('/assets/images/placeholder.jpg');
+    }
+}
+
+// Strategy: Stale-While-Revalidate for API requests
+async function handleApiRequest(request) {
+    const cache = await caches.open('api-cache');
+    const cachedResponse = await cache.match(request);
+    
+    // Always try to fetch from network
+    const fetchPromise = fetch(request)
+        .then(networkResponse => {
+            // Update cache with fresh response
+            cache.put(request, networkResponse.clone());
+            return networkResponse;
+        })
+        .catch(error => {
+            console.log('API fetch failed:', error);
+            return cachedResponse || new Response(
+                JSON.stringify({ error: 'Network offline' }),
+                { status: 503, headers: { 'Content-Type': 'application/json' } }
+            );
+        });
+    
+    // Return cached response immediately if exists, otherwise wait for network
+    return cachedResponse ? cachedResponse : await fetchPromise;
+}
+
+// Strategy: Default (Cache with Network Fallback)
+async function handleDefaultRequest(request) {
+    const cache = await caches.open(CACHE_NAME);
+    const cachedResponse = await cache.match(request);
+    
+    if (cachedResponse) {
+        // Update cache in background
+        event.waitUntil(updateCache(request, cache));
+        return cachedResponse;
+    }
+    
+    // Not in cache, fetch from network
+    try {
+        const networkResponse = await fetch(request);
+        
+        // Don't cache large resources
+        if (networkResponse.ok && networkResponse.status === 200) {
+            const contentType = networkResponse.headers.get('content-type');
+            const contentLength = networkResponse.headers.get('content-length');
+            
+            // Only cache if less than 2MB
+            if (!contentLength || parseInt(contentLength) < 2 * 1024 * 1024) {
+                await cache.put(request, networkResponse.clone());
+            }
+        }
+        
+        return networkResponse;
+    } catch (error) {
+        // Network failed
+        return new Response('Network error', {
+            status: 408,
+            headers: { 'Content-Type': 'text/plain' }
+        });
+    }
+}
+
+// Update cache in background
+async function updateCache(request, cache) {
+    try {
+        const networkResponse = await fetch(request);
+        
+        if (networkResponse.ok) {
+            await cache.put(request, networkResponse.clone());
+        }
+    } catch (error) {
+        // Silently fail - we have the cached response
+    }
+}
+
+// Background sync for failed requests
+self.addEventListener('sync', event => {
+    if (event.tag === 'sync-failed-requests') {
+        event.waitUntil(syncFailedRequests());
+    }
+});
+
+async function syncFailedRequests() {
+    // Get failed requests from IndexedDB
+    const failedRequests = await getFailedRequests();
+    
+    for (const requestData of failedRequests) {
+        try {
+            const response = await fetch(requestData.url, requestData.options);
+            
+            if (response.ok) {
+                // Remove from failed requests
+                await removeFailedRequest(requestData.id);
+            }
+        } catch (error) {
+            console.log('Background sync failed for:', requestData.url);
+        }
+    }
+}
+
+// Push notifications
+self.addEventListener('push', event => {
+    const options = {
+        body: event.data ? event.data.text() : 'آپدیت جدید در فروشگاه',
+        icon: '/assets/images/logo.png',
+        badge: '/assets/images/badge.png',
+        vibrate: [200, 100, 200],
+        data: {
+            dateOfArrival: Date.now(),
+            primaryKey: 1
+        },
+        actions: [
+            {
+                action: 'explore',
+                title: 'مشاهده فروشگاه',
+                icon: '/assets/images/icon.png'
+            },
+            {
+                action: 'close',
+                title: 'بستن',
+                icon: '/assets/images/close.png'
+            }
+        ]
+    };
+    
+    event.waitUntil(
+        self.registration.showNotification('healthy-taste', options)
+    );
+});
+
+// Notification click handler
+self.addEventListener('notificationclick', event => {
+    event.notification.close();
+    
+    if (event.action === 'explore') {
+        event.waitUntil(
+            clients.openWindow('/')
+        );
+    }
+});
+
+// Helper functions for IndexedDB
+async function getFailedRequests() {
+    // Implement IndexedDB logic here
+    return [];
+}
+
+async function removeFailedRequest(id) {
+    // Implement IndexedDB logic here
+}

@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "name": "ماهی قزل‌آلای تازه دریای خزر",
+        "description": "صید تازه روز از آب‌های پاک دریای خزر، بسته‌بندی بهداشتی",
+        "price": "۱۸۵,۰۰۰ تومان",
+        "originalPrice": "۲۱۰,۰۰۰ تومان",
+        "image": "/assets/images/products/fish-400.jpg",
+        "category": "fish",
+        "tags": ["تازه", "دریایی", "ارگانیک"],
+        "rating": 4.8,
+        "reviews": 124,
+        "inStock": true,
+        "weight": "۱ کیلوگرم",
+        "features": ["بدون مواد نگهدارنده", "بسته‌بندی تحت خلاء", "ارسال سریع"]
+    },
+    {
+        "id": 2,
+        "name": "خاویار طبیعی دریای خزر",
+        "description": "خاویار درجه یک از بهترین مزارع پرورش ماهی شمال ایران",
+        "price": "۴۵۰,۰۰۰ تومان",
+        "originalPrice": "۵۲۰,۰۰۰ تومان",
+        "image": "/assets/images/products/caviar-400.jpg",
+        "category": "caviar",
+        "tags": ["لوکس", "طبیعی", "درجه یک"],
+        "rating": 4.9,
+        "reviews": 89,
+        "inStock": true,
+        "weight": "۱۰۰ گرم",
+        "features": ["طبیعی ۱۰۰٪", "بسته‌بندی شیشه‌ای", "گواهی اصالت"]
+    },
+    {
+        "id": 3,
+        "name": "برنج هاشمی ممتاز گیلان",
+        "description": "برنج طارم هاشمی با عطر و طعم بی‌نظیر، کشت ارگانیک",
+        "price": "۲۸۰,۰۰۰ تومان",
+        "originalPrice": "۳۲۰,۰۰۰ تومان",
+        "image": "/assets/images/products/rice-400.jpg",
+        "category": "rice",
+        "tags": ["هاشمی", "ارگانیک", "عطری"],
+        "rating": 4.7,
+        "reviews": 215,
+        "inStock": true,
+        "weight": "۵ کیلوگرم",
+        "features": ["کشت ارگانیک", "بدون مواد شیمیایی", "جداسازی دستی"]
+    },
+    {
+        "id": 4,
+        "name": "مرغ محلی ارگانیک شمال",
+        "description": "مرغ پرورش یافته در مزارع طبیعی گیلان بدون آنتی‌بیوتیک",
+        "price": "۱۵۵,۰۰۰ تومان",
+        "originalPrice": "۱۸۰,۰۰۰ تومان",
+        "image": "/assets/images/products/chicken-400.jpg",
+        "category": "chicken",
+        "tags": ["محلی", "ارگانیک", "طبیعی"],
+        "rating": 4.6,
+        "reviews": 178,
+        "inStock": true,
+        "weight": "۱.۵ کیلوگرم",
+        "features": ["پرورش آزاد", "بدون هورمون", "تغذیه طبیعی"]
+    }
+]

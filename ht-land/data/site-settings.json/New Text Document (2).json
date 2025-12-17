@@ -1,0 +1,19 @@
+{
+    "siteName": "healthy-taste",
+    "siteUrl": "./",  // استفاده از relative path
+    "currency": "تومان",
+    "shipping": {
+        "cost": 0,
+        "freeThreshold": 500000
+    },
+    "contact": {
+        "phone": "۰۹۱۲۳۴۵۶۷۸۹",
+        "email": "info@healthy-taste.ir",
+        "address": "گیلان، رشت"
+    },
+    "social": {
+        "instagram": "https://instagram.com/healthytaste",
+        "telegram": "https://t.me/healthytaste",
+        "whatsapp": "https://wa.me/989123456789"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "siteName": "healthy-taste",
+    "siteUrl": "https://healthy-taste.ir",
+    "currency": "تومان",
+    "shippingCost": 0,
+    "freeShippingThreshold": 500000,
+    "workingHours": {
+        "saturdayToWednesday": "۸:۰۰ تا ۲۰:۰۰",
+        "thursday": "۸:۰۰ تا ۱۸:۰۰",
+        "friday": "تعطیل"
+    },
+    "features": [
+        "تحویل رایگان بالای ۵۰۰ هزار تومان",
+        "تضمین کیفیت",
+        "پشتیبانی ۲۴ ساعته",
+        "بسته‌بندی بهداشتی"
+    ]
+}
